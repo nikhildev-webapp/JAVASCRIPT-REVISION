@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Role Based Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: #f4f6f8;
+    }
+    h2 {
+      color: #333;
+    }
+    select, button {
+      padding: 8px 12px;
+      margin-top: 10px;
+      font-size: 16px;
+    }
+    #dashboard {
+      margin-top: 20px;
+      padding: 15px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+  <h2>Role-Based Dashboard</h2>
+
+  <label for="role">Select User Role:</label>
+  <select id="role">
+    <option value="admin">Admin</option>
+    <option value="editor">Editor</option>        kjdkgjj
+    <option value="viewer">Viewer</option>
+    <option value="guest">Guest</option>
+  </select>
+  <button onclick="loadDashboard()">Load Dashboard</button>
+
+  <div id="dashboard">
+    <p>👋 Please select a role to see the dashboard.</p>
+  </div>
+
+  <script>
+    function loadDashboard() {
+      let role = document.getElementById("role").value;
+      let dashboard = document.getElementById("dashboard");
+
+      switch(role) {
+        case "admin":
+          dashboard.innerHTML = `
+            <h3>Admin Dashboard</h3>
+            <ul>
+              <li>Manage Users 👥</li>
+              <li>System Settings ⚙️</li>
+              <li>View Reports 📊</li>
+            </ul>
+          `;
+          break;
+
+        case "editor":
+          dashboard.innerHTML = `
+            <h3>Editor Dashboard</h3>
+            <ul>
+              <li>Create Content ✍️</li>
+              <li>Edit Articles 📝</li>
+              <li>Publish Posts 🚀</li>
+            </ul>
+          `;
+          break;
+
+        case "viewer":
+          dashboard.innerHTML = `
+            <h3>Viewer Dashboard</h3>
+            <ul>
+              <li>Read Articles 📖</li>
+              <li>Browse Content 🔎</li>
+              <li>Leave Comments 💬</li>
+            </ul>
+          `;
+          break;
+
+        default:
+          dashboard.innerHTML = `
+            <h3>Guest Access</h3>
+            <p>You have limited access. Please log in to see more features.</p>
+          `;
+      }
+    }
+  </script>
+</body>
+</html>
